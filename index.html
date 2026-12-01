@@ -177,6 +177,18 @@ dialog::backdrop{background:rgba(23,24,26,.55)}
   .help{display:none}
 }
 @media (max-width:560px){ h1{font-size:26px} .stats{gap:8px} .stat{padding:10px 12px} .stat strong{font-size:25px} .stat p{font-size:11.5px} }
+.dl{display:flex;gap:8px;flex-wrap:wrap}
+a.btn{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:6px 12px;font-weight:600;font-size:13px;color:var(--ink);background:var(--surface);text-decoration:none;white-space:nowrap}
+a.btn:hover{border-color:var(--teal)}
+a.btn.primary{background:var(--teal);border-color:var(--teal);color:var(--surface)}
+dialog.warn{width:min(560px,calc(100vw - 24px));border-top:6px solid var(--amber)}
+.warn-body{padding:18px 20px 20px}
+.warn-body h2{margin:12px 0 8px;font-size:22px}
+.warn-body p{margin:0 0 10px}
+.warn-body ul{margin:0 0 12px;padding-left:18px}
+.warn-body li{margin:6px 0}
+.warn-body .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+@media (max-width:560px){ table.docs thead{display:none} table.docs tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)} table.docs td{display:block;border:0;padding:3px 0} }
 </style>
 </head>
 <body>
@@ -194,6 +206,7 @@ dialog::backdrop{background:rgba(23,24,26,.55)}
   <button type="button" role="tab" data-go="explore">Eksplorasi Formasi <span class="count" id="nExplore">–</span></button>
   <button type="button" role="tab" data-go="saved">Formasi Pilihan Saya <span class="count" id="nSaved">0</span></button>
   <button type="button" role="tab" data-go="pending">Instansi Pending <span class="count">8</span></button>
+  <button type="button" role="tab" data-go="unduh">Unduh Pengumuman <span class="count">15</span></button>
 </nav>
 <section class="overview" id="overview">
   <div class="panel"><h2>Perbandingan Alokasi Kuota per Instansi</h2><p>Total kuota formasi yang cocok dengan filter aktif.</p>
@@ -204,7 +217,7 @@ dialog::backdrop{background:rgba(23,24,26,.55)}
       <li><span><b>Kuota diperebutkan</b> bersama semua jurusan yang diterima pada formasi itu.</span></li>
       <li><span><b>Label peluang</b> hanya menghitung jumlah jurusan: 1–2 Niche, 3–5 Menengah, 6 atau lebih (atau semua SLTA) Multi-Rumpun. Bukan jumlah pelamar.</span></li>
       <li><span><b>Gaji</b> hanya tampil bila ada di PDF; angka Kemlu dihitung dari tabel di pengumumannya. "Tidak disebut" belum tentu tidak disyaratkan.</span></li>
-      <li><span><b>Cek pengumuman asli.</b> Data diekstrak otomatis dan belum diperiksa manual baris per baris.</span></li>
+      <li><span><b>Cek pengumuman asli.</b> Data diolah dengan bantuan AI dan belum diperiksa manual baris per baris.</span></li>
     </ol></div>
 </section>
 <div class="layout" id="layout">
@@ -246,9 +259,25 @@ dialog::backdrop{background:rgba(23,24,26,.55)}
   <h2>Instansi yang PDF-nya belum ada</h2><p>Angka formasi berasal dari daftar SSCASN yang dicatat penyusun, bukan dari pengumuman. Formasi instansi ini tidak tampil di tabel.</p>
   <div class="scroll"><table class="pend"><thead><tr><th>Instansi</th><th>Formasi (catatan SSCASN)</th><th>Status</th></tr></thead><tbody id="pendBody"></tbody></table></div>
 </section>
+<section id="unduh" class="panel" hidden>
+  <h2>Unduh pengumuman asli (PDF)</h2><p>Gunakan dokumen ini untuk mencocokkan data di dasbor. Pengumuman bisa direvisi, jadi periksa juga versi terbaru di situs instansi dan portal SSCASN.</p>
+  <div class="scroll"><table class="pend docs"><thead><tr><th>Instansi</th><th>Ukuran</th><th>Dokumen</th></tr></thead><tbody id="docBody"></tbody></table></div>
+</section>
 <footer>Sumber: pengumuman pengadaan CPNS 2026 dari BGN, BPK, BPKP, BPS, BSSN, Kejaksaan, Kemenham, Kemenkum, Kemenhut, KKP, Kemenkeu, Kemenkop, Kemlu, Kementan, Kemenimipas, dan Mahkamah Agung. Verifikasi akhir di sscasn.bkn.go.id.</footer>
 </div>
 <dialog id="detail"><div class="dhead"><div style="min-width:0"><h2 id="dTitle"></h2><div id="dSub" class="dim"></div></div><div class="acts"><button id="dMark" type="button"></button><button id="dClose" type="button">Tutup</button></div></div><dl class="dbody" id="dBody"></dl></dialog>
+<dialog id="warn" class="warn" aria-labelledby="wTitle"><div class="warn-body">
+  <span class="stamp">Perhatian</span>
+  <h2 id="wTitle">Baca dulu sebelum menggunakan</h2>
+  <p>Data di situs ini <b>dirangkum, diolah, dan dihitung dengan bantuan AI (kecerdasan buatan)</b> dari pengumuman instansi, dan belum diperiksa manual baris per baris.</p>
+  <ul>
+    <li><b>Jangan langsung percaya sepenuhnya.</b> Bisa saja ada data yang salah, terlewat, atau angka yang keliru.</li>
+    <li><b>Selalu cek ulang</b> kuota, jurusan, penempatan, gaji, usia, dan persyaratan pada pengumuman resmi instansi serta portal <a href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">sscasn.bkn.go.id</a> sebelum mendaftar.</li>
+    <li>Situs ini <b>bukan situs resmi</b> pemerintah atau BKN, dan belum mencakup semua instansi.</li>
+    <li>Jika ada perbedaan, <b>pengumuman resmi yang berlaku</b>.</li>
+  </ul>
+  <div class="acts"><button id="wOk" type="button" class="primary" autofocus>Saya mengerti</button><button id="wDocs" type="button">Lihat pengumuman asli</button></div>
+</div></dialog>
 
 <script>
 (function(){
@@ -381,6 +410,9 @@ function buildUniverse(){
 }
 
 const ABBR={'Badan Gizi Nasional (BGN)':'BGN','Badan Pemeriksa Keuangan (BPK)':'BPK','Badan Pengawasan Keuangan dan Pembangunan (BPKP)':'BPKP','Badan Pusat Statistik (BPS)':'BPS','Badan Siber dan Sandi Negara (BSSN)':'BSSN','Kejaksaan Republik Indonesia':'KEJAKSAAN','Kementerian Hak Asasi Manusia':'KEMENHAM','Kementerian Hukum':'KEMENKUM','Kementerian Imigrasi dan Pemasyarakatan':'KEMENIMIPAS','Kementerian Kehutanan':'KEMENHUT','Kementerian Kelautan dan Perikanan (KKP)':'KKP','Kementerian Keuangan':'KEMENKEU','Kementerian Koperasi':'KEMENKOP','Kementerian Luar Negeri':'KEMLU','Kementerian Pertanian':'KEMENTAN','Mahkamah Agung (MA)':'MA'};
+const DOCS=[["Badan Gizi Nasional (BGN)", "", "", ""], ["Badan Pemeriksa Keuangan (BPK)", "pengumuman-cpns-2026-bpk.pdf", "1,1 MB", ""], ["Badan Pengawasan Keuangan dan Pembangunan (BPKP)", "pengumuman-cpns-2026-bpkp.pdf", "1,3 MB", ""], ["Badan Pusat Statistik (BPS)", "pengumuman-cpns-2026-bps.pdf", "819 KB", ""], ["Badan Siber dan Sandi Negara (BSSN)", "pengumuman-cpns-2026-bssn.pdf", "426 KB", ""], ["Kejaksaan Republik Indonesia", "pengumuman-cpns-2026-kejaksaan.pdf", "1,2 MB", ""], ["Kementerian Hak Asasi Manusia", "pengumuman-cpns-2026-kemenham.pdf", "1010 KB", ""], ["Kementerian Hukum", "pengumuman-cpns-2026-kemenkum.pdf", "1,4 MB", ""], ["Kementerian Imigrasi dan Pemasyarakatan", "pengumuman-cpns-2026-kemenimipas.pdf", "1,2 MB", ""], ["Kementerian Kehutanan", "pengumuman-cpns-2026-kemenhut.pdf", "20,0 MB", "Rincian kebutuhan (lampiran) belum tersedia di sini"], ["Kementerian Kelautan dan Perikanan (KKP)", "pengumuman-cpns-2026-kkp.pdf", "2,0 MB", ""], ["Kementerian Keuangan", "pengumuman-cpns-2026-kemenkeu.pdf", "530 KB", ""], ["Kementerian Koperasi", "pengumuman-cpns-2026-kemenkop.pdf", "688 KB", ""], ["Kementerian Luar Negeri", "pengumuman-cpns-2026-kemlu.pdf", "1,9 MB", ""], ["Kementerian Pertanian", "pengumuman-cpns-2026-kementan.pdf", "1,4 MB", ""], ["Mahkamah Agung (MA)", "pengumuman-cpns-2026-mahkamah-agung.pdf", "322 KB", ""]];
+const DOC_BASE=(document.getElementById('data')||window.claude)?'https://formasi-cpns-2026-phi.vercel.app/pdf/':'pdf/';
+const docLinks=d=>'<span class="dl"><a class="btn primary" href="'+DOC_BASE+d[1]+'" download="'+d[1]+'">Unduh PDF</a><a class="btn" href="'+DOC_BASE+d[1]+'" target="_blank" rel="noopener">Lihat</a></span>';
 const PENDING=[['Kepolisian Negara RI (Polri)',750],['Kemendukbangga / BKKBN',1049],['Kementerian Pendidikan Tinggi, Sains, dan Teknologi',10456],['Kementerian Pendidikan Dasar dan Menengah',1460],['Kementerian Kesehatan',null],['Kementerian Agama',null],['Kementerian Pemuda dan Olahraga',null],['Badan Intelijen Negara (BIN)',null]];
 
 /* ---- shortlist: browser storage always, account storage when the page offers it ---- */
@@ -440,9 +472,9 @@ const shown=()=>tab==='saved'?savedRows():result;
 function showTab(t){
   tab=t; page=0;
   for(const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected',b.dataset.go===t);
-  $('overview').hidden=t!=='explore'; $('layout').hidden=t==='pending'; $('pending').hidden=t!=='pending';
+  $('overview').hidden=t!=='explore'; $('layout').hidden=t==='pending'||t==='unduh'; $('pending').hidden=t!=='pending'; $('unduh').hidden=t!=='unduh';
   $('layout').classList.toggle('solo',t==='saved'); $('sort').disabled=t==='saved'; $('status').textContent='';
-  if(t!=='pending') renderResults();
+  if(t==='explore'||t==='saved') renderResults();
 }
 
 function renderChart(){
@@ -562,6 +594,8 @@ function showDetail(r){
   const q=[['Umum',r.u],['Cum Laude',r.cu],['Disabilitas',r.d],['Putra/Putri Papua',r.p],['Khusus belum terinci',r.x]].filter(e=>e[1]>0).map(e=>e[0]+' '+fmt(e[1])).join(', ');
   const f=[['Kode jabatan',esc(r.kode)],['Total kuota',fmt(r.t)+(q?' ('+esc(q)+')':'')],['Label strategi peluang',labHTML(r.label)],['Unit penempatan / daerah',esc(r.unit)],['Estimasi gaji (THP) per bulan',esc(r.gaji)],['Syarat IPK / rapor',esc(r.ipk)],['Persyaratan berkas & TOEFL/IELTS',esc(r.docs)],['Persyaratan khusus & fisik',esc(r.khusus)],['Usia',esc(r.usia)]];
   if(r.note) f.push(['Catatan',esc(r.note)]);
+  const doc=DOCS.find(d=>d[0]===r.inst);
+  if(doc) f.push(['Pengumuman asli (PDF)',doc[1]?docLinks(doc)+(doc[3]?'<div class="dim">'+esc(doc[3])+'</div>':''):'PDF belum tersedia di sini']);
   f.push(['Kualifikasi jurusan yang diterima'+(r.nm?' ('+r.nm+')':''),'<ul>'+list.map(m=>'<li>'+(hit.has(m)?'<mark>'+esc(m)+'</mark>':esc(m))+'</li>').join('')+'</ul>']);
   $('dBody').innerHTML=f.map(e=>'<dt>'+esc(e[0])+'</dt><dd>'+e[1]+'</dd>').join('');
   $('detail').showModal(); $('detail').scrollTop=0;
@@ -679,8 +713,12 @@ async function start(){
   $('tablewrap').querySelector('table').style.width=THEAD.reduce((a,h)=>a+h[1],0)+'px';
   $('tSlta').textContent=fmt(ROWS.filter(r=>r.jenjang.includes('SLTA / SMK')).reduce((s,r)=>s+(r.t||0),0));
   $('pendBody').innerHTML=PENDING.map(p=>'<tr><td class="strong">'+esc(p[0])+'</td><td class="mono">'+(p[1]==null?'tidak dicatat':fmt(p[1]))+'</td><td><span class="tag t-req">PDF belum ada</span></td></tr>').join('');
-  buildCats(); wire(); $('status').textContent=''; compute(); showTab('explore'); update(); refreshSaved(); if(saved.size) where(); wireExport(); connectStore();
+  buildCats(); wire(); $('status').textContent=''; compute(); showTab(tab==='unduh'?'unduh':'explore'); update(); refreshSaved(); if(saved.size) where(); wireExport(); connectStore();
 }
+$('docBody').innerHTML=DOCS.map(d=>'<tr><td class="strong">'+esc(d[0])+(d[3]?'<div class="dim">'+esc(d[3])+'</div>':'')+'</td><td class="mono">'+(d[2]||'–')+'</td><td>'+(d[1]?docLinks(d):'<span class="tag t-req">PDF belum tersedia</span>')+'</td></tr>').join('');
+$('wOk').onclick=()=>$('warn').close();
+$('wDocs').onclick=()=>{ $('warn').close(); showTab('unduh'); document.querySelector('.tabs').scrollIntoView({block:'start'}); };
+$('warn').showModal();
 start();
 })();
 </script>
