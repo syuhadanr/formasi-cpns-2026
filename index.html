@@ -189,12 +189,20 @@ dialog.warn{width:min(560px,calc(100vw - 24px));border-top:6px solid var(--amber
 .warn-body li{margin:6px 0}
 .warn-body .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 @media (max-width:560px){ table.docs thead{display:none} table.docs tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)} table.docs td{display:block;border:0;padding:3px 0} }
+.hrow{display:flex;gap:10px 16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.upd{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px 6px 12px;font-size:12.5px;line-height:1.3;margin-bottom:4px}
+.upd b{font-weight:700}
+.upd .rel{color:var(--muted)}
+.pulse{position:relative;width:10px;height:10px;border-radius:50%;background:#1f9d55;flex:none}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:#1f9d55;animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(3.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pulse::after{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="strip"><span class="stamp">Dossier CPNS 2026</span><span class="label">Rangkuman tidak resmi · disusun 1 Desember 2026</span><a class="label" href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">Portal SSCASN: sscasn.bkn.go.id</a></div>
-<h1>Dasbor Eksplorasi Formasi CPNS 2026</h1>
+<div class="hrow"><h1>Dasbor Eksplorasi Formasi CPNS 2026</h1><div class="upd" id="upd" title="Waktu data terakhir diperbarui"><span class="pulse" aria-hidden="true"></span><span><b>Diperbarui</b> <time id="updT"></time> <span class="rel" id="updR"></span></span></div></div>
 <p class="lede">Kuota, kualifikasi jurusan, label peluang, gaji, syarat TOEFL/IPK, dan daftar pilihan Anda dari pengumuman 16 instansi.</p>
 <section class="stats" aria-label="Ringkasan">
   <div class="stat"><div class="top"><span class="label">Kuota terpetakan</span><b>01</b></div><strong id="tTotal">–</strong><p><span id="tRows">–</span> baris formasi · umum <span id="tUmum">–</span>. Mengikuti filter aktif.</p></div>
@@ -413,6 +421,13 @@ const ABBR={'Badan Gizi Nasional (BGN)':'BGN','Badan Pemeriksa Keuangan (BPK)':'
 const DOCS=[["Badan Gizi Nasional (BGN)", "", "", ""], ["Badan Pemeriksa Keuangan (BPK)", "pengumuman-cpns-2026-bpk.pdf", "1,1 MB", ""], ["Badan Pengawasan Keuangan dan Pembangunan (BPKP)", "pengumuman-cpns-2026-bpkp.pdf", "1,3 MB", ""], ["Badan Pusat Statistik (BPS)", "pengumuman-cpns-2026-bps.pdf", "819 KB", ""], ["Badan Siber dan Sandi Negara (BSSN)", "pengumuman-cpns-2026-bssn.pdf", "426 KB", ""], ["Kejaksaan Republik Indonesia", "pengumuman-cpns-2026-kejaksaan.pdf", "1,2 MB", ""], ["Kementerian Hak Asasi Manusia", "pengumuman-cpns-2026-kemenham.pdf", "1010 KB", ""], ["Kementerian Hukum", "pengumuman-cpns-2026-kemenkum.pdf", "1,4 MB", ""], ["Kementerian Imigrasi dan Pemasyarakatan", "pengumuman-cpns-2026-kemenimipas.pdf", "1,2 MB", ""], ["Kementerian Kehutanan", "pengumuman-cpns-2026-kemenhut.pdf", "20,0 MB", "Rincian kebutuhan (lampiran) belum tersedia di sini"], ["Kementerian Kelautan dan Perikanan (KKP)", "pengumuman-cpns-2026-kkp.pdf", "2,0 MB", ""], ["Kementerian Keuangan", "pengumuman-cpns-2026-kemenkeu.pdf", "530 KB", ""], ["Kementerian Koperasi", "pengumuman-cpns-2026-kemenkop.pdf", "688 KB", ""], ["Kementerian Luar Negeri", "pengumuman-cpns-2026-kemlu.pdf", "1,9 MB", ""], ["Kementerian Pertanian", "pengumuman-cpns-2026-kementan.pdf", "1,4 MB", ""], ["Mahkamah Agung (MA)", "pengumuman-cpns-2026-mahkamah-agung.pdf", "322 KB", ""]];
 const DOC_BASE=(document.getElementById('data')||window.claude)?'https://formasi-cpns-2026-phi.vercel.app/pdf/':'pdf/';
 const docLinks=d=>'<span class="dl"><a class="btn primary" href="'+DOC_BASE+d[1]+'" download="'+d[1]+'">Unduh PDF</a><a class="btn" href="'+DOC_BASE+d[1]+'" target="_blank" rel="noopener">Lihat</a></span>';
+const UPDATED='2026-12-02T10:19:00+07:00';
+function paintUpd(){
+  const d=new Date(UPDATED), m=Math.max(0,Math.round((Date.now()-d)/60000));
+  const f=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Jakarta'}).format(d).replace(/\./g,':');
+  $('updT').textContent=f+' WIB'; $('updT').dateTime=UPDATED;
+  $('updR').textContent='('+(m<1?'baru saja':m<60?m+' menit lalu':m<1440?Math.floor(m/60)+' jam lalu':Math.floor(m/1440)+' hari lalu')+')';
+}
 const PENDING=[['Kepolisian Negara RI (Polri)',750],['Kemendukbangga / BKKBN',1049],['Kementerian Pendidikan Tinggi, Sains, dan Teknologi',10456],['Kementerian Pendidikan Dasar dan Menengah',1460],['Kementerian Kesehatan',null],['Kementerian Agama',null],['Kementerian Pemuda dan Olahraga',null],['Badan Intelijen Negara (BIN)',null]];
 
 /* ---- shortlist: browser storage always, account storage when the page offers it ---- */
@@ -716,6 +731,7 @@ async function start(){
   buildCats(); wire(); $('status').textContent=''; compute(); showTab(tab==='unduh'?'unduh':'explore'); update(); refreshSaved(); if(saved.size) where(); wireExport(); connectStore();
 }
 $('docBody').innerHTML=DOCS.map(d=>'<tr><td class="strong">'+esc(d[0])+(d[3]?'<div class="dim">'+esc(d[3])+'</div>':'')+'</td><td class="mono">'+(d[2]||'–')+'</td><td>'+(d[1]?docLinks(d):'<span class="tag t-req">PDF belum tersedia</span>')+'</td></tr>').join('');
+paintUpd(); setInterval(paintUpd,60000);
 $('wOk').onclick=()=>$('warn').close();
 $('wDocs').onclick=()=>{ $('warn').close(); showTab('unduh'); document.querySelector('.tabs').scrollIntoView({block:'start'}); };
 $('warn').showModal();
