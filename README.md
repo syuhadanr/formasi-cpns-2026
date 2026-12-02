@@ -1,6 +1,6 @@
 # Formasi CPNS 2026
 
-Dasbor tidak resmi formasi CPNS 2026, dirangkum dari pengumuman 18 instansi.
+Dasbor tidak resmi formasi CPNS 2026, dirangkum dari pengumuman 22 instansi.
 Data dirangkum dan dihitung dengan bantuan AI, belum diperiksa manual baris per baris. Verifikasi di https://sscasn.bkn.go.id.
 
 Situs statis (tanpa build, tanpa server): `index.html`, `data.json`, `dict.json`. PDF pengumuman asli ada di folder `pdf/`.
