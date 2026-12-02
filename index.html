@@ -202,7 +202,7 @@ dialog.warn{width:min(560px,calc(100vw - 24px));border-top:6px solid var(--amber
 <body>
 <div class="wrap">
 <div class="strip"><span class="stamp">Dossier CPNS 2026</span><span class="label">Rangkuman tidak resmi · disusun 1 Desember 2026</span><a class="label" href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">Portal SSCASN: sscasn.bkn.go.id</a></div>
-<div class="hrow"><h1>Dasbor Eksplorasi Formasi CPNS 2026</h1><div class="upd" id="upd" title="Waktu data terakhir diperbarui"><span class="pulse" aria-hidden="true"></span><span><b>Diperbarui</b> <time id="updT"></time> <span class="rel" id="updR"></span></span></div></div>
+<div class="hrow"><h1>Dasbor Eksplorasi Formasi CPNS 2026</h1><div class="upd" id="upd" title="Waktu data formasi terakhir diperbarui (bukan fitur situs)"><span class="pulse" aria-hidden="true"></span><span><b>Data diperbarui</b> <time id="updT"></time> <span class="rel" id="updR"></span></span></div></div>
 <p class="lede">Kuota, kualifikasi jurusan, label peluang, gaji, syarat TOEFL/IPK, dan daftar pilihan Anda dari pengumuman 16 instansi.</p>
 <section class="stats" aria-label="Ringkasan">
   <div class="stat"><div class="top"><span class="label">Kuota terpetakan</span><b>01</b></div><strong id="tTotal">–</strong><p><span id="tRows">–</span> baris formasi · umum <span id="tUmum">–</span>. Mengikuti filter aktif.</p></div>
@@ -421,7 +421,7 @@ const ABBR={'Badan Gizi Nasional (BGN)':'BGN','Badan Pemeriksa Keuangan (BPK)':'
 const DOCS=[["Badan Gizi Nasional (BGN)", "", "", ""], ["Badan Pemeriksa Keuangan (BPK)", "pengumuman-cpns-2026-bpk.pdf", "1,1 MB", ""], ["Badan Pengawasan Keuangan dan Pembangunan (BPKP)", "pengumuman-cpns-2026-bpkp.pdf", "1,3 MB", ""], ["Badan Pusat Statistik (BPS)", "pengumuman-cpns-2026-bps.pdf", "819 KB", ""], ["Badan Siber dan Sandi Negara (BSSN)", "pengumuman-cpns-2026-bssn.pdf", "426 KB", ""], ["Kejaksaan Republik Indonesia", "pengumuman-cpns-2026-kejaksaan.pdf", "1,2 MB", ""], ["Kementerian Hak Asasi Manusia", "pengumuman-cpns-2026-kemenham.pdf", "1010 KB", ""], ["Kementerian Hukum", "pengumuman-cpns-2026-kemenkum.pdf", "1,4 MB", ""], ["Kementerian Imigrasi dan Pemasyarakatan", "pengumuman-cpns-2026-kemenimipas.pdf", "1,2 MB", ""], ["Kementerian Kehutanan", "pengumuman-cpns-2026-kemenhut.pdf", "20,0 MB", "Rincian kebutuhan (lampiran) belum tersedia di sini"], ["Kementerian Kelautan dan Perikanan (KKP)", "pengumuman-cpns-2026-kkp.pdf", "2,0 MB", ""], ["Kementerian Keuangan", "pengumuman-cpns-2026-kemenkeu.pdf", "530 KB", ""], ["Kementerian Koperasi", "pengumuman-cpns-2026-kemenkop.pdf", "688 KB", ""], ["Kementerian Luar Negeri", "pengumuman-cpns-2026-kemlu.pdf", "1,9 MB", ""], ["Kementerian Pertanian", "pengumuman-cpns-2026-kementan.pdf", "1,4 MB", ""], ["Mahkamah Agung (MA)", "pengumuman-cpns-2026-mahkamah-agung.pdf", "322 KB", ""]];
 const DOC_BASE=(document.getElementById('data')||window.claude)?'https://formasi-cpns-2026-phi.vercel.app/pdf/':'pdf/';
 const docLinks=d=>'<span class="dl"><a class="btn primary" href="'+DOC_BASE+d[1]+'" download="'+d[1]+'">Unduh PDF</a><a class="btn" href="'+DOC_BASE+d[1]+'" target="_blank" rel="noopener">Lihat</a></span>';
-const UPDATED='2026-12-02T10:19:00+07:00';
+const UPDATED='2026-12-01T16:04:00+07:00';
 function paintUpd(){
   const d=new Date(UPDATED), m=Math.max(0,Math.round((Date.now()-d)/60000));
   const f=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Jakarta'}).format(d).replace(/\./g,':');
