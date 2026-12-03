@@ -190,10 +190,13 @@ th{padding:8px 10px}
 td{padding:8px 10px}
 .no{margin-bottom:4px}
 .tag{margin-bottom:4px}
-.fold>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#fab{display:none}
+.fold>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center}
+.fold>summary h2{flex:1;min-width:0}
 .fold>summary::-webkit-details-marker{display:none}
-.fold>summary::after{content:"Tampilkan ▾";margin-left:auto;font:600 12px var(--mono);color:var(--teal)}
-.fold[open]>summary::after{content:"Sembunyikan ▴"}
+.fold>summary::after{content:"";margin-left:auto;flex:none;width:10px;height:10px;border-right:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.fold[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.fold>summary{min-height:44px}
 .fold>summary h2{margin:0}
 .fold[open]>summary{margin-bottom:6px}
 .tabs .lg{display:inline}
@@ -204,13 +207,15 @@ td{padding:8px 10px}
   .pnums button{min-width:44px;min-height:44px}
   a.btn{min-height:44px;display:inline-flex;align-items:center}
   .chip{min-height:36px}
-  #openFilters{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.28);border-radius:999px;padding:10px 26px}
+  #fab{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.28);border-radius:999px;padding:10px 26px}
+  #fab[hidden]{display:none}
   .toolbar label{display:none}
   .toolbar #sort{flex:1 1 100%}
   body{padding-bottom:84px}
 }
 @media (max-width:560px){
-  .lede{font-size:14.5px;margin-bottom:12px}
+  .lede,.strip .label,.strip a{display:none}
+  .strip{padding-bottom:6px;margin-bottom:10px}
   .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
   .stat{padding:8px 8px;gap:2px}
   .stat .top b,.stat p,.stat button{display:none}
@@ -253,10 +258,10 @@ dialog.warn{width:min(560px,calc(100vw - 24px));border-top:6px solid var(--amber
 <div class="hrow"><h1>Dasbor Eksplorasi Formasi CPNS 2026</h1><div class="upd" id="upd" title="Waktu data formasi terakhir diperbarui (bukan fitur situs)"><span class="pulse" aria-hidden="true"></span><span><b>Data diperbarui</b> <time id="updT"></time> <span class="rel" id="updR"></span></span></div></div>
 <p class="lede">Kuota, kualifikasi jurusan, label peluang, gaji, syarat TOEFL/IPK, dan daftar pilihan Anda dari pengumuman 22 instansi.</p>
 <section class="stats" aria-label="Ringkasan">
-  <div class="stat"><div class="top"><span class="label">Kuota terpetakan</span><b>01</b></div><strong id="tTotal">–</strong><p><span id="tRows">–</span> baris formasi · umum <span id="tUmum">–</span>. Mengikuti filter aktif.</p></div>
-  <div class="stat"><div class="top"><span class="label">Instansi pending</span><b>02</b></div><strong>2<small> Instansi</small></strong><p>PDF belum ada: Kemendiktisaintek dan Kemenpora.</p><button type="button" data-go="pending">Lihat daftar</button></div>
-  <div class="stat"><div class="top"><span class="label">Formasi SLTA / SMA</span><b>03</b></div><strong id="tSlta">–</strong><p>Kuota pada formasi yang menerima SLTA/SMK sederajat.</p><button type="button" id="showSlta">Tampilkan</button></div>
-  <div class="stat"><div class="top"><span class="label">Formasi pilihan saya</span><b>04</b></div><strong id="tSaved">0</strong><p id="savedWhere">Tekan ikon penanda pada formasi untuk menyimpannya.</p><button type="button" data-go="saved">Buka daftar shortlist</button></div>
+  <div class="stat"><div class="top"><span class="label">Total kuota</span><b>01</b></div><strong id="tTotal">–</strong><p>Umum <span id="tUmum">–</span>. Mengikuti filter aktif.</p></div>
+  <div class="stat"><div class="top"><span class="label">Total formasi</span><b>02</b></div><strong id="tRows">–</strong><p>Baris formasi yang cocok dengan filter aktif.</p></div>
+  <div class="stat"><div class="top"><span class="label">Formasi pilihan saya</span><b>03</b></div><strong id="tSaved">0</strong><p id="savedWhere">Tekan ikon penanda pada formasi untuk menyimpannya.</p><button type="button" data-go="saved">Buka daftar shortlist</button></div>
+  <div class="stat"><div class="top"><span class="label">Instansi pending</span><b>04</b></div><strong>2<small> Instansi</small></strong><p>PDF belum ada: Kemendiktisaintek dan Kemenpora.</p><button type="button" data-go="pending">Lihat daftar</button></div>
 </section>
 <nav class="tabs" role="tablist">
   <button type="button" role="tab" data-go="explore">Eksplorasi<span class="lg"> Formasi</span> <span class="count" id="nExplore">–</span></button>
@@ -288,6 +293,7 @@ dialog.warn{width:min(560px,calc(100vw - 24px));border-top:6px solid var(--amber
   <main style="min-width:0">
     <div class="toolbar" id="toolbar">
       <button id="openFilters" class="primary" type="button">Filter</button>
+      <button id="fab" class="primary" type="button" hidden>Filter</button>
       <label class="label" for="sort">Urutkan</label>
       <select id="sort" aria-label="Urutkan">
         <option value="asli">Urutan instansi</option>
@@ -587,7 +593,7 @@ function renderChips(){
   for(const c of CATS) for(const [k,l] of c.nums||[]) if(state.num[k]!=null) out.push('<button type="button" class="chip" data-rmnum="'+k+'">'+esc(l)+': '+fmt(state.num[k])+' ✕</button>');
   $('chips').innerHTML=out.join('');
   for(const c of CATS){ const n=Object.keys(state.sel[c.id]||{}).length+(c.nums||[]).filter(e=>state.num[e[0]]!=null).length; const b=$('b-'+c.id); b.hidden=!n; b.textContent=n; }
-  $('openFilters').textContent=out.length?'Filter ('+out.length+')':'Filter';
+  $('openFilters').textContent=$('fab').textContent=out.length?'Filter ('+out.length+')':'Filter';
 }
 
 function majorsOf(r){
@@ -702,10 +708,11 @@ function wire(){
   $('vTable').onclick=()=>{ state.view='table'; renderResults(); save(); };
   $('vCards').onclick=()=>{ state.view='cards'; renderResults(); save(); };
   for(const b of document.querySelectorAll('[data-go]')) b.onclick=()=>{ showTab(b.dataset.go); if(!b.closest('.tabs')) document.querySelector('.tabs').scrollIntoView({block:'start'}); };
-  $('showSlta').onclick=()=>{ state.sel={jenjang:{'SLTA / SMK':1}}; state.num={}; search={}; open.jenjang=true; buildCats(); showTab('explore'); update(); document.querySelector('.tabs').scrollIntoView({block:'start'}); };
   $('dMark').onclick=()=>toggleSaved(current);
   const go=d=>{ page+=d; renderResults(); $('tablewrap').scrollTop=0; $('toolbar').scrollIntoView({block:'start'}); };
   $('prev').onclick=()=>go(-1); $('next').onclick=()=>go(1);
+  $('fab').onclick=()=>$('openFilters').click();
+  { const tb=$('toolbar'), sync=()=>{ $('fab').hidden=!($('openFilters').offsetParent&&tb.getBoundingClientRect().bottom<0); }; addEventListener('scroll',sync,{passive:true}); addEventListener('resize',sync); sync(); }
   $('pagenums').onclick=e=>{const b=e.target.closest('button[data-p]'); if(b&&+b.dataset.p!==page) go(+b.dataset.p-page);};
   const pick=e=>{ const m=e.target.closest('[data-mark]'); if(m){ const no=m.dataset.mark; toggleSaved(ROWS[no-1]); const again=document.querySelector('[data-mark="'+no+'"]'); if(again) again.focus({preventScroll:true}); return; } const el=e.target.closest('[data-no]'); if(el) showDetail(ROWS[el.dataset.no-1]); };
   for(const id of ['tbody','cards']){ $(id).addEventListener('click',e=>{ if(e.target.closest('[data-mark]')||!String(getSelection())) pick(e); }); $(id).addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.target.closest('[data-mark]')){e.preventDefault();pick(e);} }); }
@@ -781,7 +788,6 @@ async function start(){
   try{ const k=JSON.parse(localStorage.getItem('formasi-shortlist')); if(Array.isArray(k)) saved=new Set(k); }catch(e){ storeOk=false; }
   $('tablewrap').querySelector('colgroup').innerHTML=THEAD.map(h=>'<col style="width:'+h[1]+'px">').join('');
   $('tablewrap').querySelector('table').style.width=THEAD.reduce((a,h)=>a+h[1],0)+'px';
-  $('tSlta').textContent=fmt(ROWS.filter(r=>r.jenjang.includes('SLTA / SMK')).reduce((s,r)=>s+(r.t||0),0));
   $('pendBody').innerHTML=PENDING.map(p=>'<tr><td class="strong">'+esc(p[0])+'</td><td class="mono">'+(p[1]==null?'tidak dicatat':fmt(p[1]))+'</td><td><span class="tag t-req">PDF belum ada</span></td></tr>').join('');
   buildCats(); wire(); $('status').textContent=''; compute(); showTab(tab==='unduh'?'unduh':'explore'); update(); refreshSaved(); if(saved.size) where(); wireExport(); connectStore();
 }
