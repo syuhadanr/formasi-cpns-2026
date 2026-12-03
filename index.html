@@ -182,6 +182,47 @@ dialog::backdrop{background:rgba(23,24,26,.55)}
   .help{display:none}
 }
 @media (max-width:560px){ h1{font-size:26px} .stats{gap:8px} .stat{padding:10px 12px} .stat strong{font-size:25px} .stat p{font-size:11.5px} }
+
+/* --- compact table & mobile (v2) --- */
+.clamp{-webkit-line-clamp:2}
+@media (min-width:901px){td .mark{width:30px;height:30px}}
+th{padding:8px 10px}
+td{padding:8px 10px}
+.no{margin-bottom:4px}
+.tag{margin-bottom:4px}
+.fold>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"Tampilkan ▾";margin-left:auto;font:600 12px var(--mono);color:var(--teal)}
+.fold[open]>summary::after{content:"Sembunyikan ▴"}
+.fold>summary h2{margin:0}
+.fold[open]>summary{margin-bottom:6px}
+.tabs .lg{display:inline}
+@media (max-width:900px){
+  button,select{min-height:44px}
+  .pm{width:40px;height:40px;min-height:0}
+  .mark{width:44px;height:44px}
+  .pnums button{min-width:44px;min-height:44px}
+  a.btn{min-height:44px;display:inline-flex;align-items:center}
+  .chip{min-height:36px}
+  #openFilters{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.28);border-radius:999px;padding:10px 26px}
+  .toolbar label{display:none}
+  .toolbar #sort{flex:1 1 100%}
+  body{padding-bottom:84px}
+}
+@media (max-width:560px){
+  .lede{font-size:14.5px;margin-bottom:12px}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+  .stat{padding:8px 8px;gap:2px}
+  .stat .top b,.stat p,.stat button{display:none}
+  .stat .label{font-size:9.5px;letter-spacing:.02em}
+  .stat strong{font-size:18px;line-height:1.2}
+  .stat strong small{display:none}
+  .tabs{-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}
+  .tabs button{padding:10px 12px;font-size:13px;min-height:44px}
+  .tabs .lg{display:none}
+  .card{padding:12px;gap:5px}
+  .card h3{font-size:16px}
+}
 .dl{display:flex;gap:8px;flex-wrap:wrap}
 a.btn{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:6px 12px;font-weight:600;font-size:13px;color:var(--ink);background:var(--surface);text-decoration:none;white-space:nowrap}
 a.btn:hover{border-color:var(--teal)}
@@ -213,27 +254,27 @@ dialog.warn{width:min(560px,calc(100vw - 24px));border-top:6px solid var(--amber
 <p class="lede">Kuota, kualifikasi jurusan, label peluang, gaji, syarat TOEFL/IPK, dan daftar pilihan Anda dari pengumuman 22 instansi.</p>
 <section class="stats" aria-label="Ringkasan">
   <div class="stat"><div class="top"><span class="label">Kuota terpetakan</span><b>01</b></div><strong id="tTotal">–</strong><p><span id="tRows">–</span> baris formasi · umum <span id="tUmum">–</span>. Mengikuti filter aktif.</p></div>
-  <div class="stat"><div class="top"><span class="label">Instansi pending</span><b>02</b></div><strong>2 Instansi</strong><p>PDF belum ada: Kemendiktisaintek dan Kemenpora.</p><button type="button" data-go="pending">Lihat daftar</button></div>
+  <div class="stat"><div class="top"><span class="label">Instansi pending</span><b>02</b></div><strong>2<small> Instansi</small></strong><p>PDF belum ada: Kemendiktisaintek dan Kemenpora.</p><button type="button" data-go="pending">Lihat daftar</button></div>
   <div class="stat"><div class="top"><span class="label">Formasi SLTA / SMA</span><b>03</b></div><strong id="tSlta">–</strong><p>Kuota pada formasi yang menerima SLTA/SMK sederajat.</p><button type="button" id="showSlta">Tampilkan</button></div>
   <div class="stat"><div class="top"><span class="label">Formasi pilihan saya</span><b>04</b></div><strong id="tSaved">0</strong><p id="savedWhere">Tekan ikon penanda pada formasi untuk menyimpannya.</p><button type="button" data-go="saved">Buka daftar shortlist</button></div>
 </section>
 <nav class="tabs" role="tablist">
-  <button type="button" role="tab" data-go="explore">Eksplorasi Formasi <span class="count" id="nExplore">–</span></button>
-  <button type="button" role="tab" data-go="saved">Formasi Pilihan Saya <span class="count" id="nSaved">0</span></button>
-  <button type="button" role="tab" data-go="pending">Instansi Pending <span class="count">2</span></button>
-  <button type="button" role="tab" data-go="unduh">Unduh Pengumuman <span class="count">23</span></button>
+  <button type="button" role="tab" data-go="explore">Eksplorasi<span class="lg"> Formasi</span> <span class="count" id="nExplore">–</span></button>
+  <button type="button" role="tab" data-go="saved"><span class="lg">Formasi </span>Pilihan Saya <span class="count" id="nSaved">0</span></button>
+  <button type="button" role="tab" data-go="pending"><span class="lg">Instansi </span>Pending <span class="count">2</span></button>
+  <button type="button" role="tab" data-go="unduh">Unduh<span class="lg"> Pengumuman</span> <span class="count">23</span></button>
 </nav>
 <section class="overview" id="overview">
-  <div class="panel"><h2>Perbandingan Alokasi Kuota per Instansi</h2><p>Total kuota formasi yang cocok dengan filter aktif.</p>
-    <div class="legend"><span><i class="c-u"></i>Umum</span><span><i class="c-k"></i>Jalur khusus (Cum Laude, Disabilitas, Papua)</span><span><i class="c-x"></i>Belum terinci</span></div><div id="chart"></div></div>
-  <div class="panel notes"><span class="stamp">Catatan data</span><h2>Cakupan dan cara membaca</h2>
+  <details class="panel fold" id="foldChart"><summary><h2>Perbandingan Alokasi Kuota per Instansi</h2></summary><p>Total kuota formasi yang cocok dengan filter aktif.</p>
+    <div class="legend"><span><i class="c-u"></i>Umum</span><span><i class="c-k"></i>Jalur khusus (Cum Laude, Disabilitas, Papua)</span><span><i class="c-x"></i>Belum terinci</span></div><div id="chart"></div></details>
+  <details class="panel notes fold" id="foldNotes"><summary><span class="stamp">Catatan data</span><h2>Cakupan dan cara membaca</h2></summary>
     <ol>
       <li><span><b>Hanya sebagian:</b> BPS (total 2 jabatan, tanpa daftar jurusan), BPKP (hanya total 2.007), Kementerian Pertanian (hanya syarat), Kementerian Kesehatan (hanya total 12.612; rincian di casn.kemkes.go.id).</span></li>
       <li><span><b>Kuota diperebutkan</b> bersama semua jurusan yang diterima pada formasi itu.</span></li>
       <li><span><b>Label peluang</b> hanya menghitung jumlah jurusan: 1–2 Niche, 3–5 Menengah, 6 atau lebih (atau semua SLTA) Multi-Rumpun. Bukan jumlah pelamar.</span></li>
       <li><span><b>Gaji</b> hanya tampil bila ada di PDF; angka Kemlu dihitung dari tabel di pengumumannya. "Tidak disebut" belum tentu tidak disyaratkan.</span></li>
       <li><span><b>Cek pengumuman asli.</b> Data diolah dengan bantuan AI dan belum diperiksa manual baris per baris.</span></li>
-    </ol></div>
+    </ol></details>
 </section>
 <div class="layout" id="layout">
   <aside id="side" aria-label="Filter">
@@ -248,7 +289,7 @@ dialog.warn{width:min(560px,calc(100vw - 24px));border-top:6px solid var(--amber
     <div class="toolbar" id="toolbar">
       <button id="openFilters" class="primary" type="button">Filter</button>
       <label class="label" for="sort">Urutkan</label>
-      <select id="sort">
+      <select id="sort" aria-label="Urutkan">
         <option value="asli">Urutan instansi</option>
         <option value="total">Total kuota terbesar</option>
         <option value="umum">Kuota umum terbesar</option>
@@ -335,6 +376,7 @@ const OTHER=[
  ['Larangan pindah / ikatan kerja',/tidak (boleh )?(mundur\/)?(pindah|mutasi)|ikatan kerja|tidak boleh mundur/i]
 ];
 
+if(window.innerWidth>900){ for(const id of ['foldChart','foldNotes']) document.getElementById(id).open=true; }
 let ROWS=[], state={sel:{},num:{},sort:'asli',view:null}, tab='explore', saved=new Set(), page=0, result=[], search={}, open={major:true,inst:true};
 
 const jenjang=m=>/^S-1/.test(m)?'S-1':/^S-2/.test(m)?'S-2':/^D-IV/.test(m)?'D-IV':/^D-III/.test(m)?'D-III':/^D-I/.test(m)?'D-I / D-II':/^(SMA|SMK|SLTA|SMU|SUPM|MADRASAH|SEDERAJAT)/.test(m)?'SLTA / SMK':/PROFESI|DOKTER|APOTEKER|NERS/.test(m)?'Profesi / Spesialis':'Tanpa keterangan jenjang';
@@ -581,12 +623,12 @@ function renderResults(){
     +'<td>'+codeHTML(r)+'<div class="strong">'+esc(r.inst)+'</div></td>'
     +'<td><div class="strong">'+esc(r.jab)+'</div>'+sltaHTML(r)+'</td>'
     +'<td><span class="quota">'+fmt(r.t)+'</span><span class="split">'+esc(splitText(r))+'</span></td>'
-    +'<td>'+labHTML(r.label)+'<div class="clamp">'+majorLine(r,60)+'</div>'+(r.nm>6?'<span class="more">Lihat semua '+r.nm+' jurusan</span>':'')+'</td>'
+    +'<td>'+labHTML(r.label)+(r.nm>1?' <span class="dim">'+r.nm+' jurusan</span>':'')+'<div class="clamp">'+majorLine(r,60)+'</div>'+'</td>'
     +'<td><div class="clamp">'+esc(r.unit)+'</div></td><td>'+payHTML(r)+'</td><td><div class="ipk clamp">'+esc(r.ipk)+'</div></td>'
     +'<td>'+toeflHTML(r)+'<div class="clamp">'+esc(r.docs)+'</div></td>'
     +'<td><div class="strong">Usia: '+esc(r.usia)+'</div><div class="clamp">'+esc(r.khusus)+'</div></td></tr>').join('');
   $('cards').innerHTML=!cards?'':slice.map(r=>'<article class="card" tabindex="0" data-no="'+r.no+'"><div class="head"><div style="min-width:0">'+codeHTML(r)+'<h3>'+esc(r.jab)+'</h3><div class="dim">No. '+r.no+' · '+esc(r.inst)+'</div></div>'+markHTML(r)+'</div>'
-    +'<div class="q"><span class="quota">'+fmt(r.t)+'</span><span class="split">'+esc(splitText(r))+'</span></div><div>'+labHTML(r.label)+' '+toeflHTML(r)+'</div><div class="clamp" style="-webkit-line-clamp:3">'+majorLine(r,20)+'</div><div class="dim">'+esc(r.unit)+'</div>'+payHTML(r)+'<div class="dim">Usia: '+esc(r.usia)+'</div><span class="more">Lihat semua syarat'+(r.nm?' dan '+r.nm+' jurusan':'')+'</span></article>').join('');
+    +'<div class="q"><span class="quota">'+fmt(r.t)+'</span><span class="split">'+esc(splitText(r))+'</span></div><div>'+labHTML(r.label)+' '+toeflHTML(r)+'</div><div class="clamp" style="-webkit-line-clamp:2">'+majorLine(r,20)+'</div><div class="dim clamp" style="-webkit-line-clamp:2">'+esc(r.unit)+'</div>'+(r.gmin?payHTML(r):'')+'<span class="more">Lihat detail'+(r.nm>2?' · '+r.nm+' jurusan':'')+'</span></article>').join('');
   $('empty').hidden=!!rows.length;
   $('empty').textContent=tab==='saved'?'Belum ada pilihan. Buka tab Eksplorasi Formasi lalu tekan ikon penanda pada formasi yang ingin disimpan.':'Tidak ada formasi yang cocok. Hapus salah satu filter di atas untuk memperluas hasil.';
   $('tablewrap').hidden=cards||!rows.length; $('cards').hidden=!cards||!rows.length;
