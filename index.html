@@ -190,6 +190,11 @@ th{padding:8px 10px}
 td{padding:8px 10px}
 .no{margin-bottom:4px}
 .tag{margin-bottom:4px}
+.sm{display:none}
+.stat.mob{display:none}
+.stat.go{cursor:pointer}
+.stat.go:hover{border-color:var(--teal)}
+.stat.go:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
 #fab{display:none}
 .fold>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center}
 .fold>summary h2{flex:1;min-width:0}
@@ -210,7 +215,11 @@ td{padding:8px 10px}
   #fab{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.28);border-radius:999px;padding:10px 26px}
   #fab[hidden]{display:none}
   .toolbar label{display:none}
-  .toolbar #sort{flex:1 1 100%}
+  .toolbar>*{order:2}
+  .toolbar #sort{order:1;flex:1 1 100%}
+  .toolbar .grow,.toolbar #status{display:none}
+  .toolbar button{flex:1 1 auto;padding-left:10px;padding-right:10px}
+  #openFilters,#fab{background:var(--amber);border-color:var(--amber);color:var(--ink)}
   body{padding-bottom:84px}
 }
 @media (max-width:560px){
@@ -225,6 +234,9 @@ td{padding:8px 10px}
   .tabs{-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}
   .tabs button{padding:10px 12px;font-size:13px;min-height:44px}
   .tabs .lg{display:none}
+  .lg{display:none}.sm{display:inline}
+  .stat.desk{display:none}.stat.mob{display:flex}
+  .fold>summary h2{font-size:17px}
   .card{padding:12px;gap:5px}
   .card h3{font-size:16px}
 }
@@ -260,8 +272,9 @@ dialog.warn{width:min(560px,calc(100vw - 24px));border-top:6px solid var(--amber
 <section class="stats" aria-label="Ringkasan">
   <div class="stat"><div class="top"><span class="label">Total kuota</span><b>01</b></div><strong id="tTotal">–</strong><p>Umum <span id="tUmum">–</span>. Mengikuti filter aktif.</p></div>
   <div class="stat"><div class="top"><span class="label">Total formasi</span><b>02</b></div><strong id="tRows">–</strong><p>Baris formasi yang cocok dengan filter aktif.</p></div>
-  <div class="stat"><div class="top"><span class="label">Formasi pilihan saya</span><b>03</b></div><strong id="tSaved">0</strong><p id="savedWhere">Tekan ikon penanda pada formasi untuk menyimpannya.</p><button type="button" data-go="saved">Buka daftar shortlist</button></div>
-  <div class="stat"><div class="top"><span class="label">Instansi pending</span><b>04</b></div><strong>2<small> Instansi</small></strong><p>PDF belum ada: Kemendiktisaintek dan Kemenpora.</p><button type="button" data-go="pending">Lihat daftar</button></div>
+  <div class="stat go" data-go="saved" tabindex="0" role="button"><div class="top"><span class="label"><span class="lg">Formasi pilihan saya</span><span class="sm">Pilihan saya</span></span><b>03</b></div><strong id="tSaved">0</strong><p id="savedWhere">Tekan ikon penanda pada formasi untuk menyimpannya.</p><button type="button" data-go="saved">Buka daftar shortlist</button></div>
+  <div class="stat desk"><div class="top"><span class="label">Instansi pending</span><b>04</b></div><strong>2<small> Instansi</small></strong><p>PDF belum ada: Kemendiktisaintek dan Kemenpora.</p><button type="button" data-go="pending">Lihat daftar</button></div>
+  <div class="stat go mob" data-go="unduh" tabindex="0" role="button"><div class="top"><span class="label">Unduh file asli</span><b>04</b></div><strong>23<small> PDF</small></strong></div>
 </section>
 <nav class="tabs" role="tablist">
   <button type="button" role="tab" data-go="explore">Eksplorasi<span class="lg"> Formasi</span> <span class="count" id="nExplore">–</span></button>
@@ -270,9 +283,9 @@ dialog.warn{width:min(560px,calc(100vw - 24px));border-top:6px solid var(--amber
   <button type="button" role="tab" data-go="unduh">Unduh<span class="lg"> Pengumuman</span> <span class="count">23</span></button>
 </nav>
 <section class="overview" id="overview">
-  <details class="panel fold" id="foldChart"><summary><h2>Perbandingan Alokasi Kuota per Instansi</h2></summary><p>Total kuota formasi yang cocok dengan filter aktif.</p>
+  <details class="panel fold" id="foldChart"><summary><h2><span class="lg">Perbandingan Alokasi Kuota per Instansi</span><span class="sm">Grafik Perbandingan</span></h2></summary><p>Total kuota formasi yang cocok dengan filter aktif.</p>
     <div class="legend"><span><i class="c-u"></i>Umum</span><span><i class="c-k"></i>Jalur khusus (Cum Laude, Disabilitas, Papua)</span><span><i class="c-x"></i>Belum terinci</span></div><div id="chart"></div></details>
-  <details class="panel notes fold" id="foldNotes"><summary><span class="stamp">Catatan data</span><h2>Cakupan dan cara membaca</h2></summary>
+  <details class="panel notes fold" id="foldNotes"><summary><span class="stamp">Catatan data</span><h2><span class="lg">Cakupan dan cara membaca</span></h2></summary>
     <ol>
       <li><span><b>Hanya sebagian:</b> BPS (total 2 jabatan, tanpa daftar jurusan), BPKP (hanya total 2.007), Kementerian Pertanian (hanya syarat), Kementerian Kesehatan (hanya total 12.612; rincian di casn.kemkes.go.id).</span></li>
       <li><span><b>Kuota diperebutkan</b> bersama semua jurusan yang diterima pada formasi itu.</span></li>
@@ -307,7 +320,7 @@ dialog.warn{width:min(560px,calc(100vw - 24px));border-top:6px solid var(--amber
       <span id="status" role="status"></span>
       <button id="vTable" type="button">Tabel</button>
       <button id="vCards" type="button">Kartu data</button>
-      <button id="export" type="button" hidden>Unduh (.xlsx)</button>
+      <button id="export" type="button" hidden>Unduh<span class="lg"> (.xlsx)</span></button>
     </div>
     <div class="chips" id="chips"></div>
     <p class="summary" id="summary"></p>
