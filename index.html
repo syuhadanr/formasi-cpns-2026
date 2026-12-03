@@ -158,6 +158,9 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 .pnums .gap{padding:0 4px;color:var(--muted)}
 .pinfo{flex-basis:100%;text-align:center;font-size:12px;color:var(--muted)}
 .empty{background:var(--surface);border:1px dashed var(--grey);border-radius:6px;padding:32px 16px;text-align:center}
+.hint{margin:0 0 8px;color:var(--muted);font-size:12.5px}
+.hint::before{content:"👆 ";font-size:12px}
+tbody tr:hover td{box-shadow:inset 0 0 0 9999px rgba(31,78,95,.05)}
 .pend{width:100%;table-layout:auto}
 .pend th{position:static}
 .pend tbody tr{cursor:default}
@@ -245,8 +248,9 @@ a.btn{display:inline-block;border:1px solid var(--line);border-radius:4px;paddin
 a.btn:hover{border-color:var(--teal)}
 a.btn.primary{background:var(--teal);border-color:var(--teal);color:var(--surface)}
 @media (max-width:900px){
-  a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;line-height:1.2}
-  .dl a.btn{flex:1 1 0}
+  a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:6px 14px;line-height:1.2}
+  .dl a.btn{flex:0 0 auto}
+  .dhead button{min-height:38px;padding:6px 12px}
   .panel.fold{padding:4px 14px}
   .fold>summary{min-height:44px}
   .fold[open]>summary{margin-bottom:8px}
@@ -338,6 +342,7 @@ dialog.warn{width:min(560px,calc(100vw - 24px));border-top:6px solid var(--amber
     <div class="chips" id="chips"></div>
     <p class="summary" id="summary"></p>
     <div id="empty" class="empty" hidden></div>
+    <p class="hint" id="tablehint" hidden>Klik atau ketuk baris untuk melihat syarat lengkap formasi.</p>
     <div class="tablewrap" id="tablewrap" hidden><table><colgroup></colgroup><thead><tr></tr></thead><tbody id="tbody"></tbody></table></div>
     <div class="cards" id="cards" hidden></div>
     <nav class="pager" id="pager" aria-label="Halaman" hidden><button id="prev" type="button" aria-label="Halaman sebelumnya">‹ Sebelumnya</button><span id="pagenums" class="pnums"></span><button id="next" type="button" aria-label="Halaman berikutnya">Berikutnya ›</button><span id="pageinfo" class="mono pinfo"></span></nav>
@@ -663,7 +668,7 @@ function renderResults(){
     +'<div class="q"><span class="quota">'+fmt(r.t)+'</span><span class="split">'+esc(splitText(r))+'</span></div><div>'+labHTML(r.label)+' '+toeflHTML(r)+'</div><div class="clamp" style="-webkit-line-clamp:2">'+majorLine(r,20)+'</div><div class="dim clamp" style="-webkit-line-clamp:2">'+esc(r.unit)+'</div>'+(r.gmin?payHTML(r):'')+'<span class="more">Lihat detail'+(r.nm>2?' · '+r.nm+' jurusan':'')+'</span></article>').join('');
   $('empty').hidden=!!rows.length;
   $('empty').textContent=tab==='saved'?'Belum ada pilihan. Buka tab Eksplorasi Formasi lalu tekan ikon penanda pada formasi yang ingin disimpan.':'Tidak ada formasi yang cocok. Hapus salah satu filter di atas untuk memperluas hasil.';
-  $('tablewrap').hidden=cards||!rows.length; $('cards').hidden=!cards||!rows.length;
+  $('tablewrap').hidden=cards||!rows.length; $('tablehint').hidden=cards||!rows.length||tab==='pending'; $('cards').hidden=!cards||!rows.length;
   $('pager').hidden=rows.length<=PAGE;
   $('pageinfo').textContent='Halaman '+fmt(page+1)+' dari '+fmt(pages)+' · '+fmt(rows.length)+' formasi';
   {const w=window.innerWidth<520?1:2, set=new Set([0,pages-1]); for(let i=page-w;i<=page+w;i++) if(i>=0&&i<pages) set.add(i);
