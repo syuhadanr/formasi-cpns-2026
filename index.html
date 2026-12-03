@@ -152,6 +152,11 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 .card h3{font-size:17px}
 .card .q{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 .pager{display:flex;gap:10px;align-items:center;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.pnums{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center}
+.pnums button{min-width:36px;padding:7px 8px;font-family:var(--mono,monospace)}
+.pnums button[aria-current="page"]{background:var(--teal);color:var(--surface);border-color:var(--teal)}
+.pnums .gap{padding:0 4px;color:var(--muted)}
+.pinfo{flex-basis:100%;text-align:center;font-size:12px;color:var(--muted)}
 .empty{background:var(--surface);border:1px dashed var(--grey);border-radius:6px;padding:32px 16px;text-align:center}
 .pend{width:100%;table-layout:auto}
 .pend th{position:static}
@@ -260,7 +265,7 @@ dialog.warn{width:min(560px,calc(100vw - 24px));border-top:6px solid var(--amber
     <div id="empty" class="empty" hidden></div>
     <div class="tablewrap" id="tablewrap" hidden><table><colgroup></colgroup><thead><tr></tr></thead><tbody id="tbody"></tbody></table></div>
     <div class="cards" id="cards" hidden></div>
-    <div class="pager" id="pager" hidden><button id="prev" type="button">Sebelumnya</button><span id="pageinfo" class="mono"></span><button id="next" type="button">Berikutnya</button></div>
+    <nav class="pager" id="pager" aria-label="Halaman" hidden><button id="prev" type="button" aria-label="Halaman sebelumnya">‹ Sebelumnya</button><span id="pagenums" class="pnums"></span><button id="next" type="button" aria-label="Halaman berikutnya">Berikutnya ›</button><span id="pageinfo" class="mono pinfo"></span></nav>
   </main>
 </div>
 <section id="pending" class="panel" hidden>
@@ -584,7 +589,12 @@ function renderResults(){
   $('empty').textContent=tab==='saved'?'Belum ada pilihan. Buka tab Eksplorasi Formasi lalu tekan ikon penanda pada formasi yang ingin disimpan.':'Tidak ada formasi yang cocok. Hapus salah satu filter di atas untuk memperluas hasil.';
   $('tablewrap').hidden=cards||!rows.length; $('cards').hidden=!cards||!rows.length;
   $('pager').hidden=rows.length<=PAGE;
-  $('pageinfo').textContent='Halaman '+fmt(page+1)+' dari '+fmt(pages);
+  $('pageinfo').textContent='Halaman '+fmt(page+1)+' dari '+fmt(pages)+' · '+fmt(rows.length)+' formasi';
+  {const w=window.innerWidth<520?1:2, set=new Set([0,pages-1]); for(let i=page-w;i<=page+w;i++) if(i>=0&&i<pages) set.add(i);
+   const list=[...set].sort((a,b)=>a-b); let h='',last=-1;
+   for(const i of list){ if(last>=0&&i-last===2) h+='<button type="button" data-p="'+(last+1)+'">'+(last+2)+'</button>'; else if(last>=0&&i-last>2) h+='<span class="gap" aria-hidden="true">…</span>';
+     h+='<button type="button" data-p="'+i+'"'+(i===page?' aria-current="page"':'')+' aria-label="Halaman '+(i+1)+'">'+fmt(i+1)+'</button>'; last=i; }
+   $('pagenums').innerHTML=h;}
   $('prev').disabled=page===0; $('next').disabled=page>=pages-1;
   $('export').disabled=!rows.length;
 }
@@ -652,6 +662,7 @@ function wire(){
   $('dMark').onclick=()=>toggleSaved(current);
   const go=d=>{ page+=d; renderResults(); $('tablewrap').scrollTop=0; $('toolbar').scrollIntoView({block:'start'}); };
   $('prev').onclick=()=>go(-1); $('next').onclick=()=>go(1);
+  $('pagenums').onclick=e=>{const b=e.target.closest('button[data-p]'); if(b&&+b.dataset.p!==page) go(+b.dataset.p-page);};
   const pick=e=>{ const m=e.target.closest('[data-mark]'); if(m){ const no=m.dataset.mark; toggleSaved(ROWS[no-1]); const again=document.querySelector('[data-mark="'+no+'"]'); if(again) again.focus({preventScroll:true}); return; } const el=e.target.closest('[data-no]'); if(el) showDetail(ROWS[el.dataset.no-1]); };
   for(const id of ['tbody','cards']){ $(id).addEventListener('click',e=>{ if(e.target.closest('[data-mark]')||!String(getSelection())) pick(e); }); $(id).addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.target.closest('[data-mark]')){e.preventDefault();pick(e);} }); }
   $('dClose').onclick=()=>$('detail').close();
