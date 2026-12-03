@@ -117,6 +117,7 @@ details.cat[open]>summary::before{content:"▾"}
 .summary b{font-family:var(--mono);color:var(--ink)}
 .tablewrap{overflow:auto;max-height:calc(100vh - 40px);background:var(--surface);border:1px solid var(--line);border-radius:6px}
 table{border-collapse:separate;border-spacing:0;font-size:13px;table-layout:fixed}
+.tablewrap table{min-width:100%}
 th{position:sticky;top:0;background:var(--sunken);text-align:left;padding:12px;border-bottom:1px solid var(--ink);z-index:1;vertical-align:bottom;font:700 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 th button{all:unset;cursor:pointer}
 th button:focus-visible{outline:2px solid var(--teal)}
@@ -199,6 +200,13 @@ td{padding:8px 10px}
 .stat.go:hover{border-color:var(--teal)}
 .stat.go:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
 #fab{display:none}
+.hideSide{display:none}
+@media (min-width:901px){
+  .hideSide{display:inline-block}
+  .layout.collapsed{grid-template-columns:minmax(0,1fr)}
+  .layout.collapsed aside{display:none}
+  .layout.collapsed:not(.solo) #openFilters{display:inline-block}
+}
 .fold>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center}
 .fold>summary h2{flex:1;min-width:0}
 .fold>summary::-webkit-details-marker{display:none}
@@ -314,7 +322,7 @@ dialog.warn{width:min(560px,calc(100vw - 24px));border-top:6px solid var(--amber
 <div class="layout" id="layout">
   <aside id="side" aria-label="Filter">
     <div class="side-head">
-      <div class="row"><h2>Filter</h2><div><button id="reset" type="button">Reset</button> <button id="closeFilters" class="close primary" type="button">Lihat hasil</button></div></div>
+      <div class="row"><h2>Filter</h2><div><button id="hideSide" class="hideSide" type="button" title="Sembunyikan filter agar tabel lebih lebar">‹ Sembunyikan</button> <button id="reset" type="button">Reset</button> <button id="closeFilters" class="close primary" type="button">Lihat hasil</button></div></div>
       <p class="help"><b>+</b> sertakan: tampilkan yang memiliki salah satu pilihan. <b>−</b> kecualikan: buang yang memilikinya. Semua kategori berlaku bersamaan.</p>
       <button id="preset" class="preset" type="button">Pintasan: S-1 Informatika, Sistem Informasi, Komputer, Teknik Komputer, Sistem Informatika</button>
     </div>
@@ -749,7 +757,10 @@ function wire(){
   for(const id of ['tbody','cards']){ $(id).addEventListener('click',e=>{ if(e.target.closest('[data-mark]')||!String(getSelection())) pick(e); }); $(id).addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.target.closest('[data-mark]')){e.preventDefault();pick(e);} }); }
   $('dClose').onclick=()=>$('detail').close();
   $('detail').addEventListener('click',e=>{ if(e.target===$('detail')) $('detail').close(); });
-  $('openFilters').onclick=()=>$('side').classList.add('open');
+  const setSide=c=>{ $('layout').classList.toggle('collapsed',c); try{localStorage.setItem('formasi-side',c?'1':'0');}catch(e){} };
+  try{ if(localStorage.getItem('formasi-side')==='1') $('layout').classList.add('collapsed'); }catch(e){}
+  $('hideSide').onclick=()=>setSide(true);
+  $('openFilters').onclick=()=>{ if(window.innerWidth>900) setSide(false); else $('side').classList.add('open'); };
   $('closeFilters').onclick=()=>$('side').classList.remove('open');
 }
 
