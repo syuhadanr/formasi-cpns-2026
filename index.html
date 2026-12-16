@@ -665,7 +665,7 @@ const codeHTML=r=>'<span class="code">'+esc(ABBR[r.inst]||r.inst)+'</span>'+(r.k
 const payHTML=r=>r.gmin?'<div class="pay clamp">'+esc(r.gaji)+'</div>':'<div class="dim">'+esc(r.gaji)+'</div>';
 const sltaHTML=r=>r.jenjang.includes('SLTA / SMK')?'<span class="slta">SLTA</span>':'';
 const majorLine=(r,max)=>{const {list,hit}=majorsOf(r);return list.slice(0,max).map(m=>hit.has(m)?'<mark>'+esc(m)+'</mark>':esc(m)).join(', ')+(list.length>max?' …':'');};
-const THEAD=[['No',74,'asli'],['Instansi & Kode',170,'asli'],['Nama Jabatan',180,'jab'],['Kuota & Jalur Kebutuhan',180,'total'],['Kualifikasi Jurusan & Tag Peluang',360,'jur'],['Unit Penempatan / Daerah',220],['Estimasi Gaji (THP)',180,'gaji'],['Syarat Min. IPK',170],['Persyaratan Berkas',270],['Persyaratan Khusus & Fisik',270]];
+const THEAD=[['No',64,'asli'],['Instansi',130,'asli'],['Nama Jabatan',190,'jab'],['Kuota',185,'total'],['Kualifikasi Jurusan',345,'jur'],['Unit Penempatan',190],['Estimasi Gaji',160,'gaji']];
 function renderHead(){
   $('tablewrap').querySelector('thead tr').innerHTML=THEAD.map(h=>'<th scope="col">'+(h[2]?'<button type="button" data-sort="'+h[2]+'" aria-pressed="'+(tab!=='saved'&&state.sort===h[2])+'"'+(tab==='saved'?' disabled':'')+'>'+esc(h[0])+' ↕</button>':esc(h[0]))+'</th>').join('');
 }
@@ -683,10 +683,8 @@ function renderResults(){
     +'<td>'+codeHTML(r)+'<div class="strong">'+esc(r.inst)+'</div></td>'
     +'<td><div class="strong">'+esc(r.jab)+'</div>'+sltaHTML(r)+'</td>'
     +'<td>'+quotaHTML(r)+'</td>'
-    +'<td>'+labHTML(r.label)+(r.nm>1?' <span class="dim">'+r.nm+' jurusan</span>':'')+'<div class="clamp">'+majorLine(r,60)+'</div>'+'</td>'
-    +'<td><div class="clamp">'+esc(r.unit)+'</div></td><td>'+payHTML(r)+'</td><td><div class="ipk clamp">'+esc(r.ipk)+'</div></td>'
-    +'<td>'+toeflHTML(r)+'<div class="clamp">'+esc(r.docs)+'</div></td>'
-    +'<td><div class="strong">Usia: '+esc(r.usia)+'</div><div class="clamp">'+esc(r.khusus)+'</div></td></tr>').join('');
+    +'<td>'+labHTML(r.label)+' '+toeflHTML(r)+(r.nm>1?' <span class="dim" style="white-space:nowrap">'+r.nm+' jurusan</span>':'')+'<div class="clamp">'+majorLine(r,60)+'</div>'+'</td>'
+    +'<td><div class="clamp">'+esc(r.unit)+'</div></td><td>'+payHTML(r)+'</td></tr>').join('');
   $('cards').innerHTML=!cards?'':slice.map(r=>'<article class="card" tabindex="0" data-no="'+r.no+'"><div class="head"><div style="min-width:0">'+codeHTML(r)+'<h3>'+esc(r.jab)+'</h3><div class="dim">No. '+r.no+' · '+esc(r.inst)+'</div></div>'+markHTML(r)+'</div>'
     +'<div class="q">'+quotaHTML(r)+'</div><div>'+labHTML(r.label)+' '+toeflHTML(r)+'</div><div class="clamp" style="-webkit-line-clamp:2">'+majorLine(r,20)+'</div><div class="dim clamp" style="-webkit-line-clamp:2">'+esc(r.unit)+'</div>'+(r.gmin?payHTML(r):'')+'<span class="more">Lihat detail'+(r.nm>2?' · '+r.nm+' jurusan':'')+'</span></article>').join('');
   $('empty').hidden=!!rows.length;
